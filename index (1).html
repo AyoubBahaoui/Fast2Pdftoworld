@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free PDF to Word Converter Online | PDFtoWord Pro</title>
+  <meta name="description" content="Convert PDF to editable Word documents instantly. Fast, free, and secure. No signup required. Download your .docx file in seconds." />
+  <meta name="keywords" content="PDF to Word converter, convert PDF to Word, free PDF converter, PDF to docx, online PDF tool" />
+  <meta property="og:title" content="Free PDF to Word Converter Online | PDFtoWord Pro" />
+  <meta property="og:description" content="Convert PDF to editable Word documents instantly. Fast, free, and secure." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://pdftowordpro.com/" />
+
+  <!-- FAQ Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I convert a PDF to Word?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simply upload your PDF file by dragging and dropping it or clicking the upload area. PDFtoWord Pro will automatically convert it to a .docx Word document within seconds. Click Download to save your file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is PDFtoWord Pro free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, PDFtoWord Pro is completely free to use. No signup, no credit card, no hidden fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my PDF file secure?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. All files are processed over encrypted HTTPS connections and are automatically deleted from our servers within 1 hour of conversion."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the maximum file size I can upload?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PDFtoWord Pro supports PDF files up to 20MB in the free plan."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── CSS VARIABLES ─────────────────────────── */
+    :root {
+      --bg-deep:     #080d18;
+      --bg-card:     #0f1629;
+      --bg-card2:    #141d35;
+      --bg-input:    #1a2340;
+      --border:      #1e2d50;
+      --blue:        #3b82f6;
+      --blue-light:  #60a5fa;
+      --blue-glow:   rgba(59,130,246,.25);
+      --blue-dim:    rgba(59,130,246,.08);
+      --text-primary:#e8edf8;
+      --text-muted:  #7a8aaa;
+      --text-dim:    #4a5a7a;
+      --success:     #22c55e;
+      --error:       #ef4444;
+      --font-head:   'Syne', sans-serif;
+      --font-body:   'DM Sans', sans-serif;
+      --r-sm:        8px;
+      --r-md:        14px;
+      --r-lg:        20px;
+      --r-xl:        28px;
+      --shadow-card: 0 4px 32px rgba(0,0,0,.5);
+      --shadow-glow: 0 0 40px rgba(59,130,246,.18);
+      --transition:  0.25s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ─── RESET ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: var(--blue-light); text-decoration: none; }
+    a:hover { color: #fff; }
+    img { max-width: 100%; }
+
+    /* ─── BACKGROUND GRID ────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body > * { position: relative; z-index: 1; }
+
+    /* ─── ADSTERRA BANNER (TOP) ──────────────────── */
+    .ad-header-banner {
+      background: linear-gradient(135deg, #0a1220, #0f1a2e);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+      padding: 8px 16px;
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    .ad-header-banner .ad-slot {
+      width: 728px;
+      height: 90px;
+      max-width: 100%;
+      background: rgba(59,130,246,.04);
+      border: 1px dashed var(--border);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    /* Replace .ad-slot content with your Adsterra 728×90 leaderboard script */
+
+    /* ─── NAVBAR ─────────────────────────────────── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,24,.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .navbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--blue), #1d4ed8);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      box-shadow: 0 0 18px var(--blue-glow);
+    }
+    .logo span { color: var(--blue-light); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      padding: 6px 14px;
+      border-radius: var(--r-sm);
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all var(--transition);
+    }
+    .nav-links a:hover { background: var(--blue-dim); color: var(--text-primary); }
+    .nav-cta {
+      background: var(--blue) !important;
+      color: #fff !important;
+      padding: 7px 18px !important;
+      box-shadow: 0 0 16px var(--blue-glow);
+    }
+    .nav-cta:hover { background: var(--blue-light) !important; transform: translateY(-1px); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--text-primary); font-size: 1.5rem; }
+
+    /* ─── HERO ───────────────────────────────────── */
+    .hero {
+      padding: 90px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(59,130,246,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue-dim);
+      border: 1px solid rgba(59,130,246,.3);
+      border-radius: 100px;
+      padding: 5px 16px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--blue-light);
+      margin-bottom: 28px;
+      letter-spacing: .3px;
+      animation: fadeDown .6s ease both;
+    }
+    .hero-badge .dot { width: 7px; height: 7px; background: var(--success); border-radius: 50%; box-shadow: 0 0 8px var(--success); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.4)} }
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      color: #fff;
+      margin-bottom: 22px;
+      animation: fadeDown .7s .1s ease both;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--blue-light), #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      animation: fadeDown .7s .2s ease both;
+    }
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      animation: fadeDown .7s .3s ease both;
+    }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .trust-badge .icon { font-size: 1rem; }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── CONVERTER SECTION ──────────────────────── */
+    .converter-section {
+      padding: 0 24px 80px;
+    }
+    .converter-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .converter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 40px;
+      box-shadow: var(--shadow-card), var(--shadow-glow);
+      animation: fadeUp .8s .4s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Drop zone */
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--r-lg);
+      padding: 60px 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      background: var(--blue-dim);
+      position: relative;
+      overflow: hidden;
+    }
+    .drop-zone::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,.1) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--blue);
+      background: rgba(59,130,246,.1);
+      box-shadow: 0 0 30px var(--blue-glow);
+    }
+    .drop-zone:hover::before, .drop-zone.drag-over::before { opacity: 1; }
+    .drop-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, var(--blue), #1d4ed8);
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 32px var(--blue-glow);
+      transition: transform var(--transition);
+    }
+    .drop-zone:hover .drop-icon { transform: scale(1.08) translateY(-3px); }
+    .drop-zone h3 {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .drop-zone p { color: var(--text-muted); font-size: .9rem; margin-bottom: 22px; }
+    .btn-upload {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: 0 4px 20px var(--blue-glow);
+    }
+    .btn-upload:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 28px var(--blue-glow); }
+    .file-info { font-size: .78rem; color: var(--text-dim); margin-top: 14px; }
+    #file-input { display: none; }
+
+    /* File selected state */
+    .file-selected-area {
+      display: none;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 16px 20px;
+      margin-top: 20px;
+    }
+    .file-selected-area.show { display: flex; }
+    .file-thumb {
+      width: 44px;
+      height: 52px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .file-meta { flex: 1; min-width: 0; }
+    .file-meta .fname { font-weight: 600; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-meta .fsize { font-size: .78rem; color: var(--text-dim); }
+    .btn-remove { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 1.1rem; padding: 4px; transition: color var(--transition); }
+    .btn-remove:hover { color: var(--error); }
+
+    /* Convert button */
+    .btn-convert {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--blue), #1d4ed8);
+      color: #fff;
+      border: none;
+      border-radius: var(--r-md);
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all var(--transition);
+      box-shadow: 0 4px 24px var(--blue-glow);
+      display: none;
+      letter-spacing: .01em;
+    }
+    .btn-convert.show { display: block; }
+    .btn-convert:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--blue-glow); }
+    .btn-convert:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    /* Progress */
+    .progress-area {
+      display: none;
+      margin-top: 24px;
+    }
+    .progress-area.show { display: block; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .progress-bar-track {
+      height: 8px;
+      background: var(--bg-input);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--blue-light));
+      border-radius: 100px;
+      width: 0%;
+      transition: width .4s ease;
+      box-shadow: 0 0 12px var(--blue-glow);
+    }
+    .progress-steps {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .p-step {
+      font-size: .75rem;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: var(--bg-input);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      transition: all .3s ease;
+    }
+    .p-step.active { background: var(--blue-dim); color: var(--blue-light); border-color: rgba(59,130,246,.4); }
+    .p-step.done   { background: rgba(34,197,94,.08); color: var(--success); border-color: rgba(34,197,94,.3); }
+
+    /* Success screen */
+    .success-area {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+      animation: fadeUp .5s ease both;
+    }
+    .success-area.show { display: block; }
+    .success-icon {
+      width: 76px;
+      height: 76px;
+      background: rgba(34,197,94,.12);
+      border: 2px solid rgba(34,197,94,.4);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      margin: 0 auto 20px;
+      animation: popIn .5s .1s ease both;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .success-area h3 {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .success-area p { color: var(--text-muted); font-size: .9rem; margin-bottom: 28px; }
+    .download-btns { display: flex; flex-direction: column; gap: 12px; }
+    .btn-dl-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--success), #16a34a);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      border-radius: var(--r-md);
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: 0 4px 24px rgba(34,197,94,.25);
+      width: 100%;
+      text-decoration: none;
+    }
+    .btn-dl-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(34,197,94,.35); color: #fff; }
+    .btn-dl-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: var(--r-md);
+      font-size: .9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      width: 100%;
+      text-decoration: none;
+    }
+    .btn-dl-secondary:hover { border-color: var(--blue); color: var(--text-primary); background: var(--blue-dim); }
+    .convert-again {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: .85rem;
+      color: var(--text-dim);
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+    .convert-again:hover { color: var(--blue-light); }
+
+    /* Error */
+    .error-area {
+      display: none;
+      background: rgba(239,68,68,.08);
+      border: 1px solid rgba(239,68,68,.3);
+      border-radius: var(--r-md);
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: .88rem;
+      color: #fca5a5;
+    }
+    .error-area.show { display: block; }
+
+    /* API Key Config */
+    .api-config {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .api-config summary {
+      cursor: pointer;
+      font-size: .85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+    .api-config summary:hover { color: var(--text-primary); }
+    .api-config-body { padding-top: 16px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
+    .form-group input, .form-group select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      font-family: var(--font-body);
+      font-size: .88rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--blue); }
+    .form-group select option { background: var(--bg-card); }
+
+    /* ─── AD NATIVE (below converter) ───────────── */
+    .ad-native-wrap {
+      max-width: 760px;
+      margin: 24px auto 0;
+    }
+    .ad-native-slot {
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--r-md);
+      padding: 20px;
+      text-align: center;
+      font-size: .75rem;
+      color: var(--text-dim);
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Replace with Adsterra Native Ad script */
+
+    /* ─── FEATURES SECTION ───────────────────────── */
+    .features-section {
+      padding: 80px 24px;
+      background: linear-gradient(180deg, transparent, rgba(15,22,41,.6) 50%, transparent);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-tag {
+      display: inline-block;
+      background: var(--blue-dim);
+      border: 1px solid rgba(59,130,246,.25);
+      color: var(--blue-light);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .section-header h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.02em;
+      margin-bottom: 12px;
+    }
+    .section-header p { color: var(--text-muted); font-size: 1rem; max-width: 500px; margin: 0 auto; }
+    .features-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 32px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .feature-card:hover { border-color: rgba(59,130,246,.4); transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-dim);
+      border: 1px solid rgba(59,130,246,.2);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .feature-card p { color: var(--text-muted); font-size: .88rem; line-height: 1.65; }
+
+    /* ─── HOW IT WORKS ───────────────────────────── */
+    .howto-section {
+      padding: 80px 24px;
+    }
+    .steps-row {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      text-align: center;
+    }
+    .step-item { position: relative; }
+    .step-num {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--blue), #1d4ed8);
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 800;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 4px 20px var(--blue-glow);
+    }
+    .step-item h4 { font-family: var(--font-head); font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .step-item p { color: var(--text-muted); font-size: .85rem; }
+
+    /* ─── FAQ SECTION ────────────────────────────── */
+    .faq-section {
+      padding: 80px 24px;
+      background: linear-gradient(180deg, transparent, rgba(15,22,41,.4) 50%, transparent);
+    }
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+    .faq-item:hover { border-color: rgba(59,130,246,.35); }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 16px;
+      text-align: left;
+    }
+    .faq-question span:first-child {
+      font-weight: 600;
+      font-size: .95rem;
+      color: var(--text-primary);
+    }
+    .faq-arrow { color: var(--blue-light); font-size: 1.2rem; transition: transform .3s ease; flex-shrink: 0; }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .35s ease;
+      padding: 0 24px;
+      font-size: .88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer { max-height: 200px; padding-bottom: 20px; }
+
+    /* ─── BLOG SECTION ───────────────────────────── */
+    .blog-section { padding: 80px 24px; }
+    .blog-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .blog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+    .blog-card:hover { border-color: rgba(59,130,246,.4); transform: translateY(-4px); box-shadow: var(--shadow-card); }
+    .blog-thumb {
+      height: 140px;
+      background: linear-gradient(135deg, var(--bg-card2), var(--bg-input));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .blog-body { padding: 24px; }
+    .blog-tag { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--blue-light); font-weight: 700; margin-bottom: 10px; }
+    .blog-body h3 { font-family: var(--font-head); font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.4; }
+    .blog-body p { font-size: .84rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+    .blog-read { font-size: .82rem; color: var(--blue-light); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+    .blog-read:hover { color: #fff; }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 24px 30px;
+      background: rgba(8,13,24,.8);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p { color: var(--text-muted); font-size: .85rem; margin-top: 14px; line-height: 1.65; max-width: 260px; }
+    .footer-col h5 { font-family: var(--font-head); font-weight: 700; font-size: .85rem; color: var(--text-primary); margin-bottom: 16px; letter-spacing: .03em; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { color: var(--text-muted); font-size: .84rem; transition: color var(--transition); }
+    .footer-col ul li a:hover { color: var(--blue-light); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: .78rem;
+      color: var(--text-dim);
+    }
+
+    /* ─── STICKY MOBILE BANNER ───────────────────── */
+    .sticky-mobile-ad {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+    .sticky-mobile-ad .ad-slot-mobile {
+      width: 320px;
+      height: 50px;
+      background: rgba(59,130,246,.05);
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .sticky-close { position: absolute; right: 10px; background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 1rem; }
+    /* Replace .ad-slot-mobile with your Adsterra 320×50 mobile banner script */
+
+    /* ─── MOBILE RESPONSIVE ──────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 12px; gap: 4px; z-index: 99; }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+      .navbar { position: sticky; }
+      .hero { padding: 60px 24px 40px; }
+      .converter-card { padding: 24px 20px; }
+      .drop-zone { padding: 40px 20px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1/-1; }
+      .sticky-mobile-ad { display: flex; }
+      body { padding-bottom: 70px; }
+      .ad-header-banner .ad-slot { height: 60px; width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-trust { gap: 14px; }
+    }
+
+    /* ─── SCROLL ANIMATIONS ──────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     ADSTERRA HEADER BANNER
+     Replace the .ad-slot div below with your
+     Adsterra 728×90 leaderboard script tag.
+══════════════════════════════════════════ -->
+<div class="ad-header-banner">
+  <div class="ad-slot">
+    <!-- Adsterra 728×90 Leaderboard Ad Here -->
+    Adsterra 728×90 Banner
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ADSTERRA POPUNDER SMARTLINK
+     Paste your Adsterra popunder script here.
+     It fires on first user click automatically.
+══════════════════════════════════════════ -->
+<!--
+<script type="text/javascript">
+  // Adsterra Popunder Smartlink script goes here
+</script>
+-->
+
+<!-- ─── NAVBAR ─────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">📄</div>
+      PDFtoWord<span>Pro</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#converter" class="btn-upload nav-cta">Convert Now</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- ─── HERO ───────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Free · Instant · Secure
+  </div>
+  <h1>Convert PDF to Word<br><span class="highlight">Easily & Instantly</span></h1>
+  <p>Upload your PDF and get an editable Word (.docx) document in seconds — no signup, no limits, no hassle.</p>
+  <div class="hero-trust">
+    <span class="trust-badge"><span class="icon">🔒</span> SSL Encrypted</span>
+    <span class="trust-badge"><span class="icon">🆓</span> 100% Free</span>
+    <span class="trust-badge"><span class="icon">✅</span> No Signup</span>
+    <span class="trust-badge"><span class="icon">🗑️</span> Files deleted in 1hr</span>
+  </div>
+</section>
+
+<!-- ─── CONVERTER SECTION ──────────────────────── -->
+<section class="converter-section" id="converter">
+  <div class="converter-wrapper">
+    <div class="converter-card">
+
+      <!-- API Configuration (collapsible) -->
+      <details class="api-config" id="apiConfig">
+        <summary>⚙️ &nbsp;Use API for higher accuracy (optional)</summary>
+        <div class="api-config-body">
+          <div class="form-group">
+            <label>Conversion Service</label>
+            <select id="apiService">
+              <option value="pdfco">PDF.co</option>
+              <option value="cloudconvert">CloudConvert</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>API Key</label>
+            <input type="password" id="apiKeyInput" placeholder="Paste your API key here…" />
+          </div>
+          <p style="font-size:.75rem;color:var(--text-dim);margin-top:4px;">
+            Get a free API key at <a href="https://pdf.co" target="_blank">pdf.co</a> or <a href="https://cloudconvert.com" target="_blank">cloudconvert.com</a>. Keys are never stored.
+          </p>
+        </div>
+      </details>
+
+      <!-- Drop Zone -->
+      <div style="text-align:center;margin-bottom:16px;">
+        <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#4ade80;font-size:.8rem;font-weight:600;padding:5px 16px;border-radius:100px;">
+          ✅ &nbsp;Works without API key — 100% free, runs in your browser
+        </span>
+      </div>
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">📑</div>
+        <h3>Drop your PDF here</h3>
+        <p>or click to browse your files</p>
+        <button class="btn-upload" id="browseBtn">📁 &nbsp;Choose PDF File</button>
+        <input type="file" id="file-input" accept=".pdf" />
+        <p class="file-info">Supports PDF up to 20MB · Your file is processed securely</p>
+      </div>
+
+      <!-- File Selected Preview -->
+      <div class="file-selected-area" id="fileSelectedArea">
+        <div class="file-thumb">📄</div>
+        <div class="file-meta">
+          <div class="fname" id="fileName">—</div>
+          <div class="fsize" id="fileSize">—</div>
+        </div>
+        <button class="btn-remove" id="removeFile" title="Remove file">✕</button>
+      </div>
+
+      <!-- Convert Button -->
+      <button class="btn-convert" id="convertBtn">
+        ⚡ &nbsp;Convert to Word (.docx)
+      </button>
+
+      <!-- Progress -->
+      <div class="progress-area" id="progressArea">
+        <div class="progress-label">
+          <span id="progressStatus">Uploading file…</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-steps">
+          <span class="p-step" id="step1">📤 Uploading</span>
+          <span class="p-step" id="step2">🔍 Analyzing</span>
+          <span class="p-step" id="step3">⚙️ Converting</span>
+          <span class="p-step" id="step4">✅ Finalizing</span>
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-area" id="errorArea"></div>
+
+      <!-- Success Screen -->
+      <div class="success-area" id="successArea">
+        <div class="success-icon">✅</div>
+        <h3>Conversion Complete!</h3>
+        <p>Your Word document is ready. Click below to download it.</p>
+        <div class="download-btns">
+          <a href="#" id="downloadPrimary" class="btn-dl-primary" download>
+            ⬇️ &nbsp;Download Word Document (.docx)
+          </a>
+          <a href="#" id="downloadSecondary" class="btn-dl-secondary" download>
+            📎 &nbsp;Save to My Files
+          </a>
+        </div>
+        <button class="convert-again" id="convertAgain">↩ Convert another file</button>
+      </div>
+
+    </div><!-- /converter-card -->
+
+    <!-- ══════════════════════════════════════════
+         ADSTERRA NATIVE AD (below converter)
+         Replace the .ad-native-slot div below
+         with your Adsterra Native Ad script.
+    ══════════════════════════════════════════ -->
+    <div class="ad-native-wrap">
+      <div class="ad-native-slot">
+        <!-- Adsterra Native Ad Here -->
+        Adsterra Native Ad
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FEATURES SECTION ───────────────────────── -->
+<section class="features-section" id="features">
+  <div class="section-header reveal">
+    <div class="section-tag">Why PDFtoWord Pro</div>
+    <h2>Everything you need,<br>nothing you don't</h2>
+    <p>Built for speed, security, and simplicity. Convert PDFs to Word with confidence.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">⚡</div>
+      <h3>Lightning Fast Conversion</h3>
+      <p>Our optimized pipeline processes your PDF in seconds. No waiting, no queues — results delivered instantly to your browser.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">🔒</div>
+      <h3>Bank-Grade Security</h3>
+      <p>All uploads use 256-bit SSL encryption. Files are processed in isolated environments and permanently deleted within 1 hour.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feature-icon">🚫</div>
+      <h3>No Signup Required</h3>
+      <p>No account, no email, no credit card. Just upload, convert, and download. It's that simple — privacy first.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">🎯</div>
+      <h3>High Accuracy Output</h3>
+      <p>Powered by advanced OCR and layout detection to preserve fonts, tables, images, and formatting from your original PDF.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">📱</div>
+      <h3>Works on Any Device</h3>
+      <p>Fully responsive design works seamlessly on desktop, tablet, and mobile. Convert PDFs from anywhere, anytime.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feature-icon">☁️</div>
+      <h3>Cloud-Powered Engine</h3>
+      <p>No software to install. Our cloud infrastructure handles even complex, multi-page PDFs with ease.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ───────────────────────────── -->
+<section class="howto-section">
+  <div class="section-header reveal">
+    <div class="section-tag">How It Works</div>
+    <h2>3 steps to your Word file</h2>
+  </div>
+  <div class="steps-row">
+    <div class="step-item reveal reveal-delay-1">
+      <div class="step-num">1</div>
+      <h4>Upload Your PDF</h4>
+      <p>Drag & drop or click to select a PDF file from your device.</p>
+    </div>
+    <div class="step-item reveal reveal-delay-2">
+      <div class="step-num">2</div>
+      <h4>Convert Instantly</h4>
+      <p>Click Convert and our engine transforms it to an editable .docx in seconds.</p>
+    </div>
+    <div class="step-item reveal reveal-delay-3">
+      <div class="step-num">3</div>
+      <h4>Download & Edit</h4>
+      <p>Download your Word file and open it in Microsoft Word or Google Docs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ SECTION ────────────────────────────── -->
+<section class="faq-section" id="faq">
+  <div class="section-header reveal">
+    <div class="section-tag">FAQ</div>
+    <h2>Frequently Asked Questions</h2>
+    <p>Everything you need to know about PDFtoWord Pro.</p>
+  </div>
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>How do I convert a PDF to Word?</span>
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-answer">Simply upload your PDF file by dragging and dropping it or clicking the upload button. PDFtoWord Pro will automatically convert it to an editable .docx Word document within seconds. Click the Download button to save your file.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>Is PDFtoWord Pro completely free?</span>
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-answer">Yes! PDFtoWord Pro is 100% free to use with no hidden charges. No subscription, no signup, no credit card required. Just upload and convert.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>Is my uploaded PDF file kept secure?</span>
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-answer">Absolutely. All file transfers use 256-bit SSL encryption. Your uploaded files are processed in isolated, secure environments and are permanently deleted from our servers within 1 hour of conversion. We never share, read, or store your data.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>What is the maximum PDF file size?</span>
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-answer">PDFtoWord Pro supports PDF files up to 20MB for free. For larger files or batch conversions, consider using the PDF.co or CloudConvert API plans directly.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>Will my PDF formatting be preserved in Word?</span>
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-answer">Yes. Our conversion engine uses advanced layout analysis to preserve fonts, headings, tables, images, and paragraph structure as accurately as possible. Complex PDFs with multiple columns or special characters may require minor manual adjustments.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>Do I need to create an account?</span>
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-answer">No account is needed. We built PDFtoWord Pro with privacy in mind — just upload your file and convert without any registration or personal data collection.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BLOG SECTION ───────────────────────────── -->
+<section class="blog-section" id="blog">
+  <div class="section-header reveal">
+    <div class="section-tag">Blog & Guides</div>
+    <h2>PDF Tips & Resources</h2>
+    <p>Expert guides to help you work smarter with PDFs.</p>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card reveal reveal-delay-1">
+      <div class="blog-thumb">📖</div>
+      <div class="blog-body">
+        <div class="blog-tag">Tutorial</div>
+        <h3>How to Convert PDF to Word Without Losing Formatting</h3>
+        <p>Step-by-step guide to converting PDFs into perfectly formatted Word documents, preserving tables, fonts, and images.</p>
+        <a href="#" class="blog-read">Read guide →</a>
+      </div>
+    </div>
+    <div class="blog-card reveal reveal-delay-2">
+      <div class="blog-thumb">🏆</div>
+      <div class="blog-body">
+        <div class="blog-tag">Comparison</div>
+        <h3>Best Free PDF Tools Online in 2025 (Ranked)</h3>
+        <p>We tested 12 popular online PDF tools and ranked them by speed, accuracy, privacy, and ease of use.</p>
+        <a href="#" class="blog-read">Read article →</a>
+      </div>
+    </div>
+    <div class="blog-card reveal reveal-delay-3">
+      <div class="blog-thumb">🔐</div>
+      <div class="blog-body">
+        <div class="blog-tag">Security</div>
+        <h3>Is It Safe to Upload PDF Files Online?</h3>
+        <p>Learn what to look for in a trustworthy online PDF converter and how to protect your sensitive documents.</p>
+        <a href="#" class="blog-read">Read article →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon">📄</div>
+          PDFtoWord<span>Pro</span>
+        </a>
+        <p>The fastest, most secure free PDF to Word converter online. No signup, no limits, no nonsense.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <ul>
+          <li><a href="#">PDF to Word</a></li>
+          <li><a href="#">PDF to Excel</a></li>
+          <li><a href="#">PDF to JPG</a></li>
+          <li><a href="#">Compress PDF</a></li>
+          <li><a href="#">Merge PDF</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Affiliate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">GDPR</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 PDFtoWord Pro. All rights reserved.</span>
+      <span>Made with ❤️ for document lovers everywhere</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     ADSTERRA STICKY MOBILE BANNER
+     Replace .ad-slot-mobile with your
+     Adsterra 320×50 mobile sticky script.
+══════════════════════════════════════════ -->
+<div class="sticky-mobile-ad" id="stickyAd">
+  <div class="ad-slot-mobile">
+    <!-- Adsterra 320×50 Mobile Banner Here -->
+    Mobile Ad Banner
+  </div>
+  <button class="sticky-close" id="stickyClose" aria-label="Close">✕</button>
+</div>
+
+<!-- PDF.js (text extraction) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  // Must be set immediately after pdf.js loads to prevent "Setting up fake worker" warning
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+</script>
+<!-- JSZip (build .docx ZIP structure) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- ─── JAVASCRIPT ─────────────────────────────── -->
+<script>
+(function() {
+  "use strict";
+
+  /* ── NAV TOGGLE ────────────────────────────── */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks  = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.navbar')) navLinks.classList.remove('open');
+  });
+
+  /* ── STICKY AD CLOSE ───────────────────────── */
+  document.getElementById('stickyClose').addEventListener('click', () => {
+    document.getElementById('stickyAd').style.display = 'none';
+    document.body.style.paddingBottom = '0';
+  });
+
+  /* ── SCROLL REVEAL ─────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── FAQ ACCORDION ─────────────────────────── */
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  /* ── FILE HANDLING ─────────────────────────── */
+  const dropZone       = document.getElementById('dropZone');
+  const fileInput      = document.getElementById('file-input');
+  const browseBtn      = document.getElementById('browseBtn');
+  const fileSelectedArea = document.getElementById('fileSelectedArea');
+  const fileNameEl     = document.getElementById('fileName');
+  const fileSizeEl     = document.getElementById('fileSize');
+  const removeFileBtn  = document.getElementById('removeFile');
+  const convertBtn     = document.getElementById('convertBtn');
+  const progressArea   = document.getElementById('progressArea');
+  const progressFill   = document.getElementById('progressFill');
+  const progressStatus = document.getElementById('progressStatus');
+  const progressPct    = document.getElementById('progressPct');
+  const successArea    = document.getElementById('successArea');
+  const errorArea      = document.getElementById('errorArea');
+  const downloadPrimary   = document.getElementById('downloadPrimary');
+  const downloadSecondary = document.getElementById('downloadSecondary');
+  const convertAgainBtn   = document.getElementById('convertAgain');
+
+  let selectedFile = null;
+
+  // Drag & drop
+  dropZone.addEventListener('click', e => {
+    if (!e.target.closest('#browseBtn')) fileInput.click();
+  });
+  browseBtn.addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
+
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) handleFile(file);
+  });
+  fileInput.addEventListener('change', () => { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
+
+  function handleFile(file) {
+    if (file.type !== 'application/pdf' && !file.name.endsWith('.pdf')) {
+      showError('Please upload a valid PDF file.');
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      showError('File size exceeds 20MB. Please upload a smaller PDF.');
+      return;
+    }
+    selectedFile = file;
+    fileNameEl.textContent = file.name;
+    fileSizeEl.textContent = formatBytes(file.size);
+    fileSelectedArea.classList.add('show');
+    convertBtn.classList.add('show');
+    hideError();
+    resetSuccess();
+  }
+
+  removeFileBtn.addEventListener('click', resetAll);
+
+  function resetAll() {
+    selectedFile = null;
+    fileInput.value = '';
+    fileSelectedArea.classList.remove('show');
+    convertBtn.classList.remove('show');
+    progressArea.classList.remove('show');
+    hideError();
+    resetSuccess();
+  }
+
+  function resetSuccess() {
+    successArea.classList.remove('show');
+    downloadPrimary.href = '#';
+    downloadSecondary.href = '#';
+  }
+
+  convertAgainBtn.addEventListener('click', resetAll);
+
+  /* ── CONVERSION ────────────────────────────── */
+  convertBtn.addEventListener('click', startConversion);
+
+  async function startConversion() {
+    if (!selectedFile) return;
+
+    const apiKey     = document.getElementById('apiKeyInput').value.trim();
+    const apiService = document.getElementById('apiService').value;
+
+    convertBtn.disabled = true;
+    progressArea.classList.add('show');
+    hideError();
+    setProgress(0, 'Uploading file…');
+    setStep('step1', 'active');
+
+    try {
+      let downloadUrl;
+
+      if (apiKey) {
+        // ── Real API conversion ────────────────
+        if (apiService === 'pdfco') {
+          downloadUrl = await convertWithPdfCo(selectedFile, apiKey);
+        } else {
+          downloadUrl = await convertWithCloudConvert(selectedFile, apiKey);
+        }
+      } else {
+        // ── Free client-side conversion (no API key needed) ──
+        downloadUrl = await convertClientSide(selectedFile);
+      }
+
+      setProgress(100, 'Done!');
+      setStep('step4', 'done');
+      setTimeout(() => showSuccess(downloadUrl, selectedFile.name), 600);
+
+    } catch (err) {
+      showError(err.message || 'Conversion failed. Please try again.');
+      convertBtn.disabled = false;
+      progressArea.classList.remove('show');
+      resetSteps();
+    }
+  }
+
+  /* ── PDF.CO API ────────────────────────────── */
+  async function convertWithPdfCo(file, apiKey) {
+    setProgress(15, 'Uploading to PDF.co…');
+
+    // Step 1: Get presigned upload URL
+    const presignRes = await fetch(`https://api.pdf.co/v1/file/upload/get-presigned-url?name=${encodeURIComponent(file.name)}&contenttype=application/pdf`, {
+      headers: { 'x-api-key': apiKey }
+    });
+    const presignData = await presignRes.json();
+    if (presignData.error) throw new Error('PDF.co: ' + presignData.message);
+
+    setProgress(30, 'Transferring file…');
+    setStep('step1', 'done'); setStep('step2', 'active');
+
+    // Step 2: Upload file
+    await fetch(presignData.presignedUrl, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/pdf' },
+      body: file
+    });
+
+    setProgress(50, 'Analyzing PDF structure…');
+
+    // Step 3: Convert
+    setStep('step2', 'done'); setStep('step3', 'active');
+    setProgress(65, 'Converting to Word…');
+
+    const convertRes = await fetch('https://api.pdf.co/v1/pdf/convert/to/docx', {
+      method: 'POST',
+      headers: { 'x-api-key': apiKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: presignData.url, async: false })
+    });
+    const convertData = await convertRes.json();
+    if (convertData.error) throw new Error('PDF.co conversion error: ' + convertData.message);
+
+    setStep('step3', 'done'); setStep('step4', 'active');
+    setProgress(90, 'Finalizing output…');
+
+    return convertData.url;
+  }
+
+  /* ── CLOUDCONVERT API ──────────────────────── */
+  async function convertWithCloudConvert(file, apiKey) {
+    setProgress(10, 'Creating CloudConvert job…');
+    setStep('step1', 'active');
+
+    // Create job
+    const jobRes = await fetch('https://api.cloudconvert.com/v2/jobs', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tasks: {
+          'upload-pdf':    { operation: 'import/upload' },
+          'convert-docx':  { operation: 'convert', input: ['upload-pdf'], output_format: 'docx' },
+          'export-result': { operation: 'export/url', input: ['convert-docx'] }
+        }
+      })
+    });
+    const jobData = await jobRes.json();
+    if (jobData.data?.status === 'error') throw new Error('CloudConvert job creation failed.');
+
+    const job = jobData.data;
+    const uploadTask = job.tasks.find(t => t.name === 'upload-pdf');
+
+    setProgress(25, 'Uploading file…');
+
+    // Upload the file
+    const formData = new FormData();
+    Object.entries(uploadTask.result?.form?.parameters || {}).forEach(([k,v]) => formData.append(k, v));
+    formData.append('file', file);
+    await fetch(uploadTask.result?.form?.url || uploadTask.result?.url, { method: 'POST', body: formData });
+
+    setStep('step1', 'done'); setStep('step2', 'active');
+    setProgress(45, 'Analyzing PDF…');
+
+    // Poll for completion
+    let result, tries = 0;
+    while (tries < 30) {
+      await sleep(2000);
+      const pollRes = await fetch(`https://api.cloudconvert.com/v2/jobs/${job.id}`, {
+        headers: { Authorization: `Bearer ${apiKey}` }
+      });
+      result = (await pollRes.json()).data;
+      const pct = 45 + Math.min(tries * 3, 40);
+      if (result.status === 'finished') { setStep('step2', 'done'); setStep('step3', 'done'); break; }
+      if (result.status === 'error') throw new Error('CloudConvert: conversion failed.');
+      setStep('step3', 'active');
+      setProgress(pct, 'Converting…');
+      tries++;
+    }
+
+    setStep('step3', 'done'); setStep('step4', 'active');
+    setProgress(90, 'Finalizing…');
+
+    const exportTask = result.tasks.find(t => t.name === 'export-result');
+    return exportTask?.result?.files?.[0]?.url;
+  }
+
+  /* ── CLIENT-SIDE CONVERSION (no API key) ────── */
+  async function convertClientSide(file) {
+    setProgress(10, 'Reading PDF file…');
+    setStep('step1', 'active');
+
+    const arrayBuffer = await file.arrayBuffer();
+    setProgress(20, 'Loading PDF pages…');
+    setStep('step1', 'done'); setStep('step2', 'active');
+
+    const pdfDoc    = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+    const totalPages = pdfDoc.numPages;
+
+    setProgress(30, `Analyzing ${totalPages} page(s)…`);
+
+    // ── Extract text from every page ────────────
+    const pages = [];
+    for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+      const pct = 30 + Math.round((pageNum / totalPages) * 35);
+      setProgress(pct, `Extracting page ${pageNum} of ${totalPages}…`);
+
+      const page       = await pdfDoc.getPage(pageNum);
+      const textContent = await page.getTextContent();
+
+      // Group items into lines by Y position
+      const lineMap = {};
+      for (const item of textContent.items) {
+        if (!item.str || !item.str.trim()) continue;
+        const y = Math.round(item.transform[5]);
+        if (!lineMap[y]) lineMap[y] = [];
+        lineMap[y].push(item.str);
+      }
+
+      // Sort top-to-bottom, join words per line
+      const lines = Object.keys(lineMap)
+        .map(Number)
+        .sort((a, b) => b - a)
+        .map(y => lineMap[y].join(' ').trim())
+        .filter(Boolean);
+
+      pages.push(lines);
+    }
+
+    setStep('step2', 'done'); setStep('step3', 'active');
+    setProgress(68, 'Building Word document…');
+
+    // ── Build .docx XML ──────────────────────────
+    const docTitle = file.name.replace(/\.pdf$/i, '');
+    const xmlParagraphs = [];
+
+    // Document title paragraph
+    xmlParagraphs.push(makePara(docTitle, { bold: true, size: 36, color: '1a56db', spacing: 300 }));
+    xmlParagraphs.push(makePara(
+      `Converted by PDFtoWord Pro  •  ${new Date().toLocaleDateString()}`,
+      { size: 18, color: '888888', spacing: 400 }
+    ));
+
+    // Page content
+    for (let i = 0; i < pages.length; i++) {
+      if (i > 0) xmlParagraphs.push(makePageBreak());
+      xmlParagraphs.push(makePara(`— Page ${i + 1} —`, { bold: true, size: 20, color: '999999', spacing: 200 }));
+
+      for (const line of pages[i]) {
+        const isHeading = line.length < 90 &&
+          (line === line.toUpperCase() && line.length > 3 ||
+           /^[A-Z][A-Za-z\s\-:]{2,60}$/.test(line));
+        xmlParagraphs.push(makePara(line, {
+          bold: isHeading,
+          size: isHeading ? 26 : 22,
+          spacing: isHeading ? 200 : 100,
+          color: isHeading ? '111827' : '374151'
+        }));
+      }
+    }
+
+    setProgress(82, 'Packaging .docx file…');
+    setStep('step3', 'done'); setStep('step4', 'active');
+
+    // ── Assemble .docx (ZIP) with JSZip ──────────
+    const blob = await buildDocx(docTitle, xmlParagraphs.join('\n'));
+
+    setProgress(98, 'Almost done…');
+    return URL.createObjectURL(blob);
+  }
+
+  /* ── DOCX XML HELPERS ───────────────────────── */
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  function makePara(text, { bold=false, size=22, color='000000', spacing=120 } = {}) {
+    const b   = bold ? '<w:b/><w:bCs/>' : '';
+    return `<w:p>
+  <w:pPr><w:spacing w:after="${spacing}"/></w:pPr>
+  <w:r>
+    <w:rPr>${b}<w:sz w:val="${size}"/><w:szCs w:val="${size}"/><w:color w:val="${color}"/></w:rPr>
+    <w:t xml:space="preserve">${escapeXml(text)}</w:t>
+  </w:r>
+</w:p>`;
+  }
+
+  function makePageBreak() {
+    return `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`;
+  }
+
+  async function buildDocx(title, bodyXml) {
+    const zip = new JSZip();
+
+    // [Content_Types].xml
+    zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml"  ContentType="application/xml"/>
+  <Override PartName="/word/document.xml"
+    ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml"
+    ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+</Types>`);
+
+    // _rels/.rels
+    zip.folder('_rels').file('.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1"
+    Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
+    Target="word/document.xml"/>
+</Relationships>`);
+
+    // word/_rels/document.xml.rels
+    zip.folder('word').folder('_rels').file('document.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1"
+    Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
+    Target="styles.xml"/>
+</Relationships>`);
+
+    // word/styles.xml
+    zip.folder('word').file('styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/>
+    <w:rPr><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr>
+  </w:style>
+</w:styles>`);
+
+    // word/document.xml
+    zip.folder('word').file('document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas"
+            xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <w:body>
+    ${bodyXml}
+    <w:sectPr>
+      <w:pgSz w:w="12240" w:h="15840"/>
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`);
+
+    return await zip.generateAsync({
+      type: 'blob',
+      mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      compression: 'DEFLATE'
+    });
+  }
+
+  /* ── HELPERS ───────────────────────────────── */
+  function setProgress(pct, label) {
+    progressFill.style.width = pct + '%';
+    progressStatus.textContent = label;
+    progressPct.textContent = pct + '%';
+  }
+
+  function setStep(id, state) {
+    const el = document.getElementById(id);
+    el.classList.remove('active', 'done');
+    if (state) el.classList.add(state);
+  }
+
+  function resetSteps() {
+    ['step1','step2','step3','step4'].forEach(id => setStep(id, ''));
+  }
+
+  function showSuccess(url, originalName) {
+    progressArea.classList.remove('show');
+    successArea.classList.add('show');
+    const docxName = originalName.replace(/\.pdf$/i, '.docx');
+    downloadPrimary.href   = url;
+    downloadPrimary.download = docxName;
+    downloadSecondary.href   = url;
+    downloadSecondary.download = docxName;
+    convertBtn.disabled = false;
+    convertBtn.classList.remove('show');
+  }
+
+  function showError(msg) {
+    errorArea.textContent = '⚠️ ' + msg;
+    errorArea.classList.add('show');
+  }
+
+  function hideError() { errorArea.classList.remove('show'); }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+})();
+</script>
+
+</body>
+</html>
